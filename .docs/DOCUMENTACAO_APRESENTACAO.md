@@ -25,6 +25,8 @@
 
 **Fechamento da E6/DCC060 — Gabriel Lineker (`GabrielLineker`).** A seção 9 do DOCX já descreve a conexão, a consulta por turma e o envio de entrega. As quatro contas autenticaram. Usar os perfis com vínculo confirmado para o ensaio e seguir `atualizacoes/APRESENTACAO_E6.md` para a apresentação.
 
+**Encerramento da revisão — Gabriel Lineker (`GabrielLineker`).** DOCX e PDF finais conferidos e ZIP de revisão preparado para Gianlucca. Retomar pela devolutiva da E5, se houver apontamentos, pelo ensaio e pelos slides de João Victor antes de montar o pacote de submissão.
+
 ## Painel de Progresso
 
 **E6/DCC060 — Gabriel Lineker (`GabrielLineker`), 29/11/2026.** Itens 7.2, 7.3 e 8 validados em PostgreSQL 17.12 com sete casos de gatilhos e quatro consultas medidas antes e depois. Resultados consolidados no DOCX.
