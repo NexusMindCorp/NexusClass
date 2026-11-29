@@ -19,7 +19,11 @@
 
 **Contas de apresentação — Gabriel Lineker (`GabrielLineker`), 21/11/2026.** As quatro contas indicadas para avaliação constam no Auth e em `perfil`, com e-mail confirmado e sem bloqueio vigente na consulta. Preservá-las nos testes e na limpeza. A lista e a regra de exclusão de escopo estão no [plano de fechamento](../.agents/PLANO_FECHAMENTO_GIANLUCCA.md#contas-reservadas-para-a-apresentação).
 
+**Retomada da E6/DCC060 — Gabriel Lineker (`GabrielLineker`), 29/11/2026.** Gatilhos e índices acadêmicos validados e incorporados ao DOCX. Gabriel enviou a cópia de `atualizacoes/` para revisão de Gianlucca Paiva. Após o retorno, incorporar os ajustes acordados e retomar pelo protótipo e pela seção 9. João Victor fica responsável pelos slides acadêmicos. [Relatório da sessão](../relatorios/2026-11/2026-11-29-e6-gatilhos-indices.md)
+
 ## Painel de Progresso
+
+**E6/DCC060 — Gabriel Lineker (`GabrielLineker`), 29/11/2026.** Itens 7.2, 7.3 e 8 validados em PostgreSQL 17.12 com sete casos de gatilhos e quatro consultas medidas antes e depois. Resultados consolidados no DOCX.
 
 **Revisão da DCC061 — Gabriel Lineker (`GabrielLineker`), 21/11/2026.** Conferidos os três PDFs e a aba Informações. O roadmap distingue validação local e publicação, inclui a Fase 7 e passou na verificação em larguras móvel e desktop. O comparativo detalha os ajustes propostos para os PDFs. [Relatório da revisão](../relatorios/2026-11/2026-11-21-revisao-entrega-dcc061.md)
 
@@ -134,6 +138,8 @@
 - **Lições / trade-offs:** Reconhecer padrões nativos da linguagem/framework (ES Module Singleton e React Router Protection Proxy) em vez de forçar classes redundantes reforça o princípio de simplicidade do trabalho.
 
 ## Diário de Sessões
+
+**29/11/2026 — Gabriel Lineker (`GabrielLineker`).** Implementou e verificou os gatilhos RN07 e RN12, mediu o índice secundário e incorporou a evidência ao DOCX da E6/DCC060.
 
 **21/11/2026 — Gabriel Lineker (`GabrielLineker`).** Encerrada a revisão da DCC061 e encaminhada a preservação das contas de apresentação. Os PDFs finais foram transferidos para fora do repositório. [Relatório de fechamento](../relatorios/2026-11/2026-11-21-fechamento-revisao-dcc061.md)
 
