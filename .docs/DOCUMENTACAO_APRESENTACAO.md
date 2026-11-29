@@ -23,6 +23,8 @@
 
 **Protótipo da E6/DCC060 — Gabriel Lineker (`GabrielLineker`).** Cópia local em `atualizacoes/grupo24/app/` com LEIAME, configuração pública e quatro campos de contas de avaliação. Instalação limpa, build, 144 testes e telas de login local e da Vercel verificados. Retomar pelo preenchimento das contas e pelo ensaio dos dois fluxos autenticados.
 
+**Fechamento da E6/DCC060 — Gabriel Lineker (`GabrielLineker`).** A seção 9 do DOCX já descreve a conexão, a consulta por turma e o envio de entrega. As quatro contas autenticaram. Usar os perfis com vínculo confirmado para o ensaio e seguir `atualizacoes/APRESENTACAO_E6.md` para a apresentação.
+
 ## Painel de Progresso
 
 **E6/DCC060 — Gabriel Lineker (`GabrielLineker`), 29/11/2026.** Itens 7.2, 7.3 e 8 validados em PostgreSQL 17.12 com sete casos de gatilhos e quatro consultas medidas antes e depois. Resultados consolidados no DOCX.
