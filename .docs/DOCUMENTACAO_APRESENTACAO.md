@@ -19,7 +19,7 @@
 
 **Contas de apresentação — Gabriel Lineker (`GabrielLineker`), 21/11/2026.** As quatro contas indicadas para avaliação constam no Auth e em `perfil`, com e-mail confirmado e sem bloqueio vigente na consulta. Preservá-las nos testes e na limpeza. A lista e a regra de exclusão de escopo estão no [plano de fechamento](../.agents/PLANO_FECHAMENTO_GIANLUCCA.md#contas-reservadas-para-a-apresentação).
 
-**Retomada da E6/DCC060 — Gabriel Lineker (`GabrielLineker`), 29/11/2026.** Gatilhos e índices acadêmicos validados e incorporados ao DOCX. Gabriel enviou a cópia de `atualizacoes/` para revisão de Gianlucca Paiva. Após o retorno, incorporar os ajustes acordados e retomar pelo protótipo e pela seção 9. João Victor fica responsável pelos slides acadêmicos. [Relatório da sessão](../relatorios/2026-11/2026-11-29-e6-gatilhos-indices.md)
+**Retomada da E6/DCC060 — Gabriel Lineker (`GabrielLineker`).** Gianlucca Paiva validou o pacote com os gatilhos, os experimentos de índices e o DOCX. A execução ficou no PostgreSQL em Docker. Retomar pelo protótipo e pela seção 9. João Victor fica responsável pelos slides acadêmicos. [Relatório da sessão](../relatorios/2026-11/2026-11-29-e6-gatilhos-indices.md)
 
 ## Painel de Progresso
 
