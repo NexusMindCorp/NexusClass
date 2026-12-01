@@ -7,10 +7,10 @@
 
 | Campo | Estado Atual |
 |:---|:---|
-| **Última modificação por** | **Gabriel Lineker** (`GabrielLineker`) em 2026-11-22 |
-| **Última etapa concluída** | Limpeza pré-deploy autorizada por Gabriel Lineker. Removidos assets sem uso, cache e exportação antiga do Supabase, seis SQLs legados, a cópia das Edge Functions e o pacote `grupo24/` da árvore versionada. |
-| **Último relatório** | [Limpeza pré-deploy](../relatorios/2026-11/2026-11-22-limpeza-pre-deploy-gabriel.md), por Gabriel Lineker. |
-| **Fase atual / Próximo passo** | Promoção para `deploy` e conferência na Vercel pendentes. O pacote da DCC060 segue em revisão local em `atualizacoes/`, ignorada pelo Git. Seguem abertas a confirmação de e-mail e a submissão DCC061. |
+| **Última modificação por** | **Gabriel Lineker** (`GabrielLineker`) em 2026-12-01 |
+| **Última etapa concluída** | Conferência da E6/DCC060 contra o modelo v3. SQL executado em Docker limpo, protótipo compilado com 144 testes aprovados e atividade ao vivo conferida no Supabase. |
+| **Último relatório** | [Validação do pacote E6](../relatorios/2026-12/2026-12-01-validacao-pacote-e6.md), por Gabriel Lineker. |
+| **Fase atual / Próximo passo** | Fechar o ZIP com o nome de PDF exigido pelo modelo e confirmar a equipe e o horário da apresentação. A trilha DCC061 segue no [plano de fechamento](../.agents/PLANO_FECHAMENTO_GIANLUCCA.md). |
 | **Restrições/Contratos ativos** | Subir banco Docker com `docker compose --env-file .env -f docker/structure/docker-compose.yml up -d`; globais de build já estão mockadas em `setupTests.ts`; padrões devem residir em `src/patterns/<padrao>/` e repositórios em `src/repositories/` (ADR-009); IDs `SERIAL` são expostos como `string` no domínio; ordem Storage ↔ FK `CASCADE` obrigatória (ADR-009 §2.8); `01_esquema.sql` consolidado mantém compatibilidade idempotente com `06`–`16` (não quebrar `02`/`04`); rodar `npx vitest run` e `npx tsc -b --noEmit` ao final de cada alteração de código (nunca rodar `tsc` após edições exclusivas em `.md`). |
 
 **Nota para Gianlucca Paiva na etapa de publicação — Gabriel Lineker (`GabrielLineker`), 21/11/2026.** A revisão da carga saiu do escopo desta entrega. Manter o `02_carga.sql`, que passou nos 16 casos em Docker e preserva os cenários acadêmicos e de volume. Se no futuro a dupla quiser automatizar a preparação das jornadas da SPA, avaliar uma carga funcional pequena, local e separada, reaproveitando os cinco perfis do provisionador, prazos relativos e alguns anexos reais no Storage. Os casos da SPA podem ser reproduzidos com esses perfis, sem gerar senhas e arquivos para o lote inteiro ou copiar dados de produção. Publicação e decisão sobre o reenvio seguem com Gianlucca.
@@ -23,9 +23,15 @@
 
 **Protótipo da E6/DCC060 — Gabriel Lineker (`GabrielLineker`).** Cópia local em `atualizacoes/grupo24/app/` com LEIAME, configuração pública e quatro campos de contas de avaliação. Instalação limpa, build, 144 testes e telas de login local e da Vercel verificados. Retomar pelo preenchimento das contas e pelo ensaio dos dois fluxos autenticados.
 
-**Fechamento da E6/DCC060 — Gabriel Lineker (`GabrielLineker`).** A seção 9 do DOCX já descreve a conexão, a consulta por turma e o envio de entrega. As quatro contas autenticaram. Usar os perfis com vínculo confirmado para o ensaio e seguir `atualizacoes/APRESENTACAO_E6.md` para a apresentação.
+**Fechamento da E6/DCC060 — Gabriel Lineker (`GabrielLineker`).** A seção 9 do DOCX descreve a conexão, a consulta por turma e o envio de entrega. O roteiro consolidado para a apresentação está em `atualizacoes/ACESSOS_DEMONSTRACAO_E6.md`.
 
 **Encerramento da revisão — Gabriel Lineker (`GabrielLineker`).** DOCX e PDF finais conferidos e ZIP de revisão preparado para Gianlucca. Retomar pela devolutiva da E5, se houver apontamentos, pelo ensaio e pelos slides de João Victor antes de montar o pacote de submissão.
+
+**Devolutiva da E5/DCC060 — Gabriel Lineker (`GabrielLineker`), 01/12/2026.** Consulta 2 em quatro formas equivalentes, recursos anotados nas 13 consultas e demonstração das visões com Alice e Pietro validadas em Docker. DOCX revisado e PDF reexportado na cópia local. Retomar pelo ensaio e pelos slides antes de montar o ZIP de submissão com os arquivos revisados. [Relatório da devolutiva](../relatorios/2026-12/2026-12-01-devolutiva-e5.md)
+
+**Revisão final da E6/DCC060 — Gabriel Lineker (`GabrielLineker`), 01/12/2026.** Acessos e roteiro reunidos em `atualizacoes/ACESSOS_DEMONSTRACAO_E6.md`, mantido localmente. A formatação foi revisada com preservação do Apêndice A original. O conteúdo do PDF de 28 páginas foi conferido. Os arquivos finais são `relatorio_final.docx` e `relatorio_final.pdf`. Retomar pelos slides e pelo ZIP de submissão.
+
+**Docker da apresentação da E6 — Gabriel Lineker (`GabrielLineker`).** Usar o contêiner acadêmico `nexusclass-grupo24` e a conexão **NexusClass Grupo 24** do SQLTools. O Compose prepara automaticamente uma base limpa para a avaliação. [Validação e evidências](../relatorios/2026-12/2026-12-01-validacao-pacote-e6.md#ensaio-com-o-contêiner-fixo)
 
 ## Painel de Progresso
 
@@ -144,6 +150,10 @@
 - **Lições / trade-offs:** Reconhecer padrões nativos da linguagem/framework (ES Module Singleton e React Router Protection Proxy) em vez de forçar classes redundantes reforça o princípio de simplicidade do trabalho.
 
 ## Diário de Sessões
+
+**01/12/2026 — Gabriel Lineker (`GabrielLineker`).** Conferiu o modelo v3, executou a trilha SQL em Docker limpo, validou o build e os testes do protótipo e confirmou a reserva da atividade ao vivo no Supabase. [Validação do pacote E6](../relatorios/2026-12/2026-12-01-validacao-pacote-e6.md)
+
+**01/12/2026 — Gabriel Lineker (`GabrielLineker`).** Incorporou a devolutiva da E5/DCC060 aos scripts, validou as consultas e as visões em Docker e reexportou o relatório acadêmico. [Relatório da devolutiva](../relatorios/2026-12/2026-12-01-devolutiva-e5.md)
 
 **29/11/2026 — Gabriel Lineker (`GabrielLineker`).** Implementou e verificou os gatilhos RN07 e RN12, mediu o índice secundário e incorporou a evidência ao DOCX da E6/DCC060.
 
