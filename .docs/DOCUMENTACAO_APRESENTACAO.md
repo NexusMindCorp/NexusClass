@@ -9,8 +9,8 @@
 |:---|:---|
 | **Última modificação por** | **Gabriel Lineker** (`GabrielLineker`) em 2026-12-01 |
 | **Última etapa concluída** | Conferência da E6/DCC060 contra o modelo v3. SQL executado em Docker limpo, protótipo compilado com 144 testes aprovados e atividade ao vivo conferida no Supabase. |
-| **Último relatório** | [Validação do pacote E6](../relatorios/2026-12/2026-12-01-validacao-pacote-e6.md), por Gabriel Lineker. |
-| **Fase atual / Próximo passo** | Fechar o ZIP com o nome de PDF exigido pelo modelo e confirmar a equipe e o horário da apresentação. A trilha DCC061 segue no [plano de fechamento](../.agents/PLANO_FECHAMENTO_GIANLUCCA.md). |
+| **Último relatório** | [Encerramento da sessão E6](../relatorios/2026-12/2026-12-01-encerramento-e6.md), por Gabriel Lineker. |
+| **Fase atual / Próximo passo** | Quando os slides chegarem, ajustar o roteiro da apresentação de 07/12, ensaiar e fechar `grupo24_E6.zip` conforme o enunciado do Classroom. A trilha DCC061 segue no [plano de fechamento](../.agents/PLANO_FECHAMENTO_GIANLUCCA.md). |
 | **Restrições/Contratos ativos** | Subir banco Docker com `docker compose --env-file .env -f docker/structure/docker-compose.yml up -d`; globais de build já estão mockadas em `setupTests.ts`; padrões devem residir em `src/patterns/<padrao>/` e repositórios em `src/repositories/` (ADR-009); IDs `SERIAL` são expostos como `string` no domínio; ordem Storage ↔ FK `CASCADE` obrigatória (ADR-009 §2.8); `01_esquema.sql` consolidado mantém compatibilidade idempotente com `06`–`16` (não quebrar `02`/`04`); rodar `npx vitest run` e `npx tsc -b --noEmit` ao final de cada alteração de código (nunca rodar `tsc` após edições exclusivas em `.md`). |
 
 **Nota para Gianlucca Paiva na etapa de publicação — Gabriel Lineker (`GabrielLineker`), 21/11/2026.** A revisão da carga saiu do escopo desta entrega. Manter o `02_carga.sql`, que passou nos 16 casos em Docker e preserva os cenários acadêmicos e de volume. Se no futuro a dupla quiser automatizar a preparação das jornadas da SPA, avaliar uma carga funcional pequena, local e separada, reaproveitando os cinco perfis do provisionador, prazos relativos e alguns anexos reais no Storage. Os casos da SPA podem ser reproduzidos com esses perfis, sem gerar senhas e arquivos para o lote inteiro ou copiar dados de produção. Publicação e decisão sobre o reenvio seguem com Gianlucca.
@@ -150,6 +150,8 @@
 - **Lições / trade-offs:** Reconhecer padrões nativos da linguagem/framework (ES Module Singleton e React Router Protection Proxy) em vez de forçar classes redundantes reforça o princípio de simplicidade do trabalho.
 
 ## Diário de Sessões
+
+**01/12/2026 — Gabriel Lineker (`GabrielLineker`).** Consolidou o roteiro da E6 e registrou como ajustá-lo quando os slides chegarem. [Encerramento da sessão](../relatorios/2026-12/2026-12-01-encerramento-e6.md)
 
 **01/12/2026 — Gabriel Lineker (`GabrielLineker`).** Conferiu o modelo v3, executou a trilha SQL em Docker limpo, validou o build e os testes do protótipo e confirmou a reserva da atividade ao vivo no Supabase. [Validação do pacote E6](../relatorios/2026-12/2026-12-01-validacao-pacote-e6.md)
 
