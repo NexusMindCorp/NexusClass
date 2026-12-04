@@ -1,0 +1,32 @@
+# Facade de entrega | spec completa
+npm run test:run -- --dir testes "testes/patterns/facade/entregaAtividadeFacade.spec.ts"
+
+# Facade de entrega | Ordem do reenvio
+npm run test:run -- --dir testes "testes/patterns/facade/entregaAtividadeFacade.spec.ts" -t "executar UPSERT antes"
+
+# Facade de entrega | Compensação em caso de falha
+npm run test:run -- --dir testes "testes/patterns/facade/entregaAtividadeFacade.spec.ts" -t "deve compensar"
+
+# Gemini Adapter | spec completa
+npm run test:run -- --dir testes "testes/patterns/adapter/geminiAdapter.spec.ts"
+
+# Gemini Adapter | Nova tentativa após erro 503
+npm run test:run -- --dir testes "testes/patterns/adapter/geminiAdapter.spec.ts" -t "retry com backoff exponencial"
+
+# Bot Factory | spec completa
+npm run test:run -- --dir testes "testes/patterns/factory/botFactory.spec.ts"
+
+# Utils | spec completa
+npm run test:run -- --dir testes "testes/lib/utils.spec.ts"
+
+# Utils | Análise de valor limite
+npm run test:run -- --dir testes "testes/lib/utils.spec.ts" -t "Análise de Valor Limite"
+
+# Quatro specs da apresentação
+npm run test:run -- --dir testes "testes/patterns/facade/entregaAtividadeFacade.spec.ts" "testes/patterns/adapter/geminiAdapter.spec.ts" "testes/patterns/factory/botFactory.spec.ts" "testes/lib/utils.spec.ts"
+
+# Suíte principal (19 arquivos, 144 testes)
+npm run test:run -- --dir testes
+
+# Suíte principal com cobertura
+npm run test:coverage -- --dir testes
