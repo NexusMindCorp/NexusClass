@@ -7,10 +7,10 @@
 
 | Campo | Estado Atual |
 |:---|:---|
-| **Última modificação por** | **Gabriel Lineker** (`GabrielLineker`) em 2026-12-01 |
-| **Última etapa concluída** | Conferência da E6/DCC060 contra o modelo v3. SQL executado em Docker limpo, protótipo compilado com 144 testes aprovados e atividade ao vivo conferida no Supabase. |
-| **Último relatório** | [Encerramento da sessão E6](../relatorios/2026-12/2026-12-01-encerramento-e6.md), por Gabriel Lineker. |
-| **Fase atual / Próximo passo** | Quando os slides chegarem, ajustar o roteiro da apresentação de 07/12, ensaiar e fechar `grupo24_E6.zip` conforme o enunciado do Classroom. A trilha DCC061 segue no [plano de fechamento](../.agents/PLANO_FECHAMENTO_GIANLUCCA.md). |
+| **Última modificação por** | **Gabriel Lineker** (`GabrielLineker`) em 2026-12-04 |
+| **Última etapa concluída** | Roteiro E6/DCC060 ajustado para 10 minutos de exposição e 5 de perguntas e troca. Consultas, bloqueio RN12 e planos de índice validados no Docker acadêmico. |
+| **Último relatório** | [Preparação da apresentação E6](../relatorios/2026-12/2026-12-04-preparacao-apresentacao-e6.md), por Gabriel Lineker. |
+| **Fase atual / Próximo passo** | Ensaiar com os slides e o [material de `bd/`](../bd/README.md) para 07/12, às 18h15, na S304. Fechar `grupo24_E6.zip` conforme o Classroom. A trilha DCC061 segue no [plano de fechamento](../.agents/PLANO_FECHAMENTO_GIANLUCCA.md). |
 | **Restrições/Contratos ativos** | Subir banco Docker com `docker compose --env-file .env -f docker/structure/docker-compose.yml up -d`; globais de build já estão mockadas em `setupTests.ts`; padrões devem residir em `src/patterns/<padrao>/` e repositórios em `src/repositories/` (ADR-009); IDs `SERIAL` são expostos como `string` no domínio; ordem Storage ↔ FK `CASCADE` obrigatória (ADR-009 §2.8); `01_esquema.sql` consolidado mantém compatibilidade idempotente com `06`–`16` (não quebrar `02`/`04`); rodar `npx vitest run` e `npx tsc -b --noEmit` ao final de cada alteração de código (nunca rodar `tsc` após edições exclusivas em `.md`). |
 
 **Nota para Gianlucca Paiva na etapa de publicação — Gabriel Lineker (`GabrielLineker`), 21/11/2026.** A revisão da carga saiu do escopo desta entrega. Manter o `02_carga.sql`, que passou nos 16 casos em Docker e preserva os cenários acadêmicos e de volume. Se no futuro a dupla quiser automatizar a preparação das jornadas da SPA, avaliar uma carga funcional pequena, local e separada, reaproveitando os cinco perfis do provisionador, prazos relativos e alguns anexos reais no Storage. Os casos da SPA podem ser reproduzidos com esses perfis, sem gerar senhas e arquivos para o lote inteiro ou copiar dados de produção. Publicação e decisão sobre o reenvio seguem com Gianlucca.
@@ -34,6 +34,8 @@
 **Docker da apresentação da E6 — Gabriel Lineker (`GabrielLineker`).** Usar o contêiner acadêmico `nexusclass-grupo24` e a conexão **NexusClass Grupo 24** do SQLTools. O Compose prepara automaticamente uma base limpa para a avaliação. [Validação e evidências](../relatorios/2026-12/2026-12-01-validacao-pacote-e6.md#ensaio-com-o-contêiner-fixo)
 
 ## Painel de Progresso
+
+**E6/DCC060 — Gabriel Lineker (`GabrielLineker`), 04/12/2026.** Roteiro e três scripts preparados em `bd/`. Execução no banco `grupo24` confirmou as consultas 4 e 6, o bloqueio RN12 e a troca de índice.
 
 **E6/DCC060 — Gabriel Lineker (`GabrielLineker`), 29/11/2026.** Itens 7.2, 7.3 e 8 validados em PostgreSQL 17.12 com sete casos de gatilhos e quatro consultas medidas antes e depois. Resultados consolidados no DOCX.
 
@@ -150,6 +152,8 @@
 - **Lições / trade-offs:** Reconhecer padrões nativos da linguagem/framework (ES Module Singleton e React Router Protection Proxy) em vez de forçar classes redundantes reforça o princípio de simplicidade do trabalho.
 
 ## Diário de Sessões
+
+**04/12/2026 — Gabriel Lineker (`GabrielLineker`).** Moveu o roteiro para `bd/`, atualizou a sequência conforme o aviso do professor e ensaiou os comandos no contêiner acadêmico.
 
 **01/12/2026 — Gabriel Lineker (`GabrielLineker`).** Consolidou o roteiro da E6 e registrou como ajustá-lo quando os slides chegarem. [Encerramento da sessão](../relatorios/2026-12/2026-12-01-encerramento-e6.md)
 
