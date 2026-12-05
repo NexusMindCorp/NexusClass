@@ -7,9 +7,9 @@
 
 | Campo | Estado Atual |
 |:---|:---|
-| **Última modificação por** | **Gabriel Lineker** (`GabrielLineker`) em 2026-12-04 |
-| **Última etapa concluída** | Roteiro E6/DCC060 ajustado para 10 minutos de exposição e 5 de perguntas e troca. Consultas, bloqueio RN12 e planos de índice validados no Docker acadêmico. |
-| **Último relatório** | [Preparação da apresentação E6](../relatorios/2026-12/2026-12-04-preparacao-apresentacao-e6.md), por Gabriel Lineker. |
+| **Última modificação por** | **Gabriel Lineker** (`GabrielLineker`) em 2026-12-05 |
+| **Última etapa concluída** | Validação final da E6/DCC060 em Docker novo e no contêiner da apresentação. Slides e roteiro conferidos, protótipo testado e acessos de avaliação validados. |
+| **Último relatório** | [Fechamento da validação final da E6](../relatorios/2026-12/2026-12-05-fechamento-final-e6.md), por Gabriel Lineker. |
 | **Fase atual / Próximo passo** | Ensaiar com os slides e o [material de `bd/`](../bd/README.md) para 07/12, às 18h15, na S304. Fechar `grupo24_E6.zip` conforme o Classroom. A trilha DCC061 segue no [plano de fechamento](../.agents/PLANO_FECHAMENTO_GIANLUCCA.md). |
 | **Restrições/Contratos ativos** | Subir banco Docker com `docker compose --env-file .env -f docker/structure/docker-compose.yml up -d`; globais de build já estão mockadas em `setupTests.ts`; padrões devem residir em `src/patterns/<padrao>/` e repositórios em `src/repositories/` (ADR-009); IDs `SERIAL` são expostos como `string` no domínio; ordem Storage ↔ FK `CASCADE` obrigatória (ADR-009 §2.8); `01_esquema.sql` consolidado mantém compatibilidade idempotente com `06`–`16` (não quebrar `02`/`04`); rodar `npx vitest run` e `npx tsc -b --noEmit` ao final de cada alteração de código (nunca rodar `tsc` após edições exclusivas em `.md`). |
 
@@ -34,6 +34,8 @@
 **Docker da apresentação da E6 — Gabriel Lineker (`GabrielLineker`).** Usar o contêiner acadêmico `nexusclass-grupo24` e a conexão **NexusClass Grupo 24** do SQLTools. O Compose prepara automaticamente uma base limpa para a avaliação. [Validação e evidências](../relatorios/2026-12/2026-12-01-validacao-pacote-e6.md#ensaio-com-o-contêiner-fixo)
 
 ## Painel de Progresso
+
+**E6/DCC060 — Gabriel Lineker (`GabrielLineker`), 05/12/2026.** Pacote acadêmico conferido. Build e 144 testes passaram, acessos de avaliação confirmados e Docker da apresentação validado. A montagem e o envio do ZIP ficam com Gabriel. [Relatório de fechamento](../relatorios/2026-12/2026-12-05-fechamento-final-e6.md)
 
 **E6/DCC060 — Gabriel Lineker (`GabrielLineker`), 04/12/2026.** Roteiro e três scripts preparados em `bd/`. Execução no banco `grupo24` confirmou as consultas 4 e 6, o bloqueio RN12 e a troca de índice.
 
@@ -152,6 +154,8 @@
 - **Lições / trade-offs:** Reconhecer padrões nativos da linguagem/framework (ES Module Singleton e React Router Protection Proxy) em vez de forçar classes redundantes reforça o princípio de simplicidade do trabalho.
 
 ## Diário de Sessões
+
+**05/12/2026 — Gabriel Lineker (`GabrielLineker`).** Alinhou o roteiro aos slides finais, incluiu o protótipo na exposição e documentou os comandos de terminal. Repetiu as consultas, o gatilho e o comparativo de índices no contêiner fixo. [Relatório de fechamento](../relatorios/2026-12/2026-12-05-fechamento-final-e6.md)
 
 **04/12/2026 — Gabriel Lineker (`GabrielLineker`).** Moveu o roteiro para `bd/`, atualizou a sequência conforme o aviso do professor e ensaiou os comandos no contêiner acadêmico.
 
