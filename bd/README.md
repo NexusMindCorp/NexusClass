@@ -7,6 +7,7 @@
 | Abra | Para quê |
 |---|---|
 | [Roteiro e notas de estudo](ROTEIRO_APRESENTACAO_E6.md) | Cronograma, falas, motivações e arguição |
+| [Comandos no terminal](COMANDOS_TERMINAL_E6.md) | Copiar e executar o gatilho ou o índice pelo PowerShell |
 | [DER](../atualizacoes/grupo24/der.png) | Modelo de dados |
 | [01 — Consultas](01_consultas_ao_vivo.sql) | Consultas 4 e 6 |
 | [02 — Gatilho](02_gatilho_rn12_ao_vivo.sql) | Vínculo aceito e bloqueio da RN12 |

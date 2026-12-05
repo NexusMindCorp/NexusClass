@@ -11,7 +11,7 @@ Abra o [PDF de apresentação](../atualizacoes/grupo24/slides.pdf). A numeraçã
 | 18h16–18h17min30 | 4 | Explicar no DER a decisão de modelar matrícula e docência como vínculos. |
 | 18h17min30–18h20 | 5–6 | Abrir o SQLTools e executar ao vivo as consultas 4 e 6, uma de cada vez. |
 | 18h20–18h21min30 | 7 | Executar o script da RN12 e mostrar o vínculo aceito e o bloqueio. |
-| 18h21min30–18h23 | 8–10 | Apontar o nó de acesso às entregas nos dois planos e explicar a comparação. |
+| 18h21min30–18h23 | 8–10 | Mostrar o resultado do comparativo e apontar o nó de acesso às entregas nos dois planos. |
 | 18h23–18h25 | 11–12 | Alternar as turmas na Vercel, registrar uma entrega e voltar ao slide de encerramento. |
 | 18h25–18h30 | 12 | Responder às perguntas e liberar a estação. Qualquer integrante pode ser chamado. |
 
@@ -75,10 +75,10 @@ Para a arguição, a **RN07** compara o instante da entrega com o prazo em `ativ
 
 ## Índice — leitura dos planos
 
-Nos slides 8 e 9, aponte o nó de acesso às entregas em cada plano. No slide 10, compare os índices, os buffers, o custo estimado e o tempo mediano. Para reproduzir os planos no ensaio, use [03_indice_explain.sql](03_indice_explain.sql). Os [experimentos](../atualizacoes/grupo24/sql/experimentos.md) reúnem os planos completos e as medições.
+No slide 8, compare os índices, os buffers, o custo estimado e o tempo mediano. Nos slides 9 e 10, aponte o nó de acesso às entregas em cada plano. Para executar a comparação no ensaio, use [03_indice_explain.sql](03_indice_explain.sql). Os [experimentos](../atualizacoes/grupo24/sql/experimentos.md) reúnem os planos completos e as medições.
 
 1. A subconsulta da 4 procura as entregas por aluno e lê seus IDs de atividade. No índice original do `UNIQUE`, a atividade vem primeiro. No B-tree secundário `(id_aluno, id_atividade)`, as entradas de um aluno formam um intervalo do índice. Isso reduz a leitura necessária para encontrar suas entregas.
-2. Aponte o nó de acesso à tabela `entrega_atividade`. Nos dois planos ele é `Index Only Scan`. O nome muda de `uq_entrega_atividade_aluno` para `idx_entrega_atividade_aluno_atividade`. Os buffers em cache desse nó passaram de **989 para 4** no experimento.
+2. Aponte o nó de acesso à tabela `entrega_atividade`. Nos dois planos registrados nos slides ele é `Index Only Scan`. O nome muda de `uq_entrega_atividade_aluno` para `idx_entrega_atividade_aluno_atividade`. Os buffers em cache desse nó passaram de **989 para 4** no experimento. Na validação com um volume recém-criado, o PostgreSQL usou o índice novo via `Bitmap Index Scan` seguido de `Bitmap Heap Scan`. Se esse plano aparecer no ensaio, aponte o nome do índice no nó de bitmap e use os slides para explicar as medições registradas.
 3. Aponte o custo total estimado, **5903,58 → 431,69**, e a mediana do tempo real da consulta, **6,024 → 1,471 ms**. Custo é uma unidade do planejador. Tempo é medido em milissegundos e pode variar nas execuções do dia. A mediana é de cinco execuções por condição após aquecimento, com **200.006 entregas**.
 
 Para a arguição, a consulta **12** manteve `Seq Scan`. Ela agrega notas de todas as entregas por aluno, sem filtro seletivo por aluno, e precisa da coluna `nota`, ausente do índice. O índice secundário ocupa espaço e tem custo de manutenção em escritas. O benefício medido na 4 justifica seu uso para esse tipo de acesso.
@@ -89,6 +89,24 @@ Para a arguição, a consulta **12** manteve `Seq Scan`. Ela agrega notas de tod
 - **Por que essa ordem das colunas?** A busca começa pelo aluno, então colocar `id_aluno` primeiro reúne as entradas dele numa faixa da árvore. `id_atividade` vem depois para entregar à subconsulta o valor de que ela precisa. O `UNIQUE (id_atividade, id_aluno)` existente continua garantindo uma entrega por par e favorece buscas que começam pela atividade. O `ORDER BY` da consulta 4 é pelo prazo em `atividade`, por isso o plano ainda tem um `Sort`.
 - **Por que pode aparecer `Heap Fetches` em um `Index Only Scan`?** O índice contém os valores necessários, mas o PostgreSQL ainda precisa confirmar se cada linha é visível à transação. Quando o mapa de visibilidade não basta, ele consulta a tabela. [Visibilidade em index-only scans](https://www.postgresql.org/docs/17/indexes-index-only-scans.html)
 - **O que o experimento permite afirmar?** Na consulta 4, a troca de índice reduziu os acessos a blocos no nó das entregas e a mediana do tempo total na carga do trabalho. O número de buffers em cache conta acessos a blocos já em memória. Na consulta 7, o custo estimado caiu e a mediana passou de 0,114 para 0,124 ms. Na amostra, a melhoria de tempo ficou demonstrada para a consulta 4.
+
+## Alternativa pelo terminal do VS Code
+
+Se o SQLTools não exibir os avisos ou os planos, abra um terminal **PowerShell** na raiz do NexusClass e execute o comando do bloco correspondente. Os dois usam o contêiner da apresentação e executam o arquivo SQL inteiro na mesma sessão.
+
+**Gatilho RN12.** Mostre no terminal os dois avisos `NOTICE`, o vínculo aceito e o vínculo barrado com `23514`, seguidos de `ROLLBACK`.
+
+```powershell
+Get-Content -Raw -Encoding UTF8 bd/02_gatilho_rn12_ao_vivo.sql |
+    docker exec -i nexusclass-grupo24 psql -X -U postgres -d grupo24 -v ON_ERROR_STOP=1 -f -
+```
+
+**Índice.** Mostre os dois blocos `QUERY PLAN`. Procure `uq_entrega_atividade_aluno` no primeiro e `idx_entrega_atividade_aluno_atividade` no segundo. Deixe o script terminar para que o `ROLLBACK` restaure o índice antes do segundo plano.
+
+```powershell
+Get-Content -Raw -Encoding UTF8 bd/03_indice_explain.sql |
+    docker exec -i nexusclass-grupo24 psql -X -U postgres -d grupo24 -v ON_ERROR_STOP=1 -f -
+```
 
 ## Protótipo ao vivo
 
