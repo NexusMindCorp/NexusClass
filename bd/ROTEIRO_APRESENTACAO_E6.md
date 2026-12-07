@@ -118,5 +118,56 @@ Get-Content -Raw -Encoding UTF8 bd/03_indice_explain.sql |
 
 ## Conferência da entrega e apoio à arguição
 
+### Arguição sobre modelagem, consultas e índices
+
+**Revisão para a apresentação de 07/12/2026 — Gabriel Lineker (`GabrielLineker`).** As respostas usam o esquema acadêmico, os gatilhos e os planos de execução registrados.
+
+1. **Como a especialização de Perfil em Aluno, Professor e Master virou tabelas?**
+
+   **Resposta sugerida.** “Usamos uma tabela `perfil`, com os dados comuns e a coluna `role` indicando o papel. Um `CHECK` limita os papéis aceitos. As relações de matrícula e docência têm tabelas próprias porque uma pessoa pode estar vinculada a várias turmas e uma turma pode ter várias pessoas.” A matrícula também guarda a situação do vínculo. [Esquema acadêmico](../atualizacoes/grupo24/sql/01_esquema.sql#L111)
+
+2. **Se eu inserir em `professor_turma` um perfil de aluno da mesma escola diretamente por SQL, a RN12 impede?**
+
+   **Resposta sugerida.** “No esquema acadêmico, a FK confere se o perfil existe e a RN12 compara as escolas. O `CHECK` de `perfil` valida os valores da coluna `role`. A combinação dessas regras permite que um vínculo gravado diretamente por SQL passe com um aluno da mesma escola. Para barrá-lo nesse ponto, seria preciso validar também o papel esperado.” Essa é uma pergunta sobre a integridade no PostgreSQL acadêmico. [Gatilho RN12](../atualizacoes/grupo24/sql/06_triggers.sql#L45)
+
+3. **Por que usar gatilho na RN12? O que acontece se a escola de uma turma mudar depois?**
+
+   **Resposta sugerida.** “Com as FKs atuais, cada referência é validada separadamente. O gatilho compara `perfil.id_escola` e `turma.id_escola` no `INSERT` ou `UPDATE` de matrícula e docência. Uma alteração direta na escola do perfil ou da turma exigiria outra validação para os vínculos existentes. Uma opção declarativa seria carregar `id_escola` no vínculo e criar duas FKs compostas que compartilhem esse valor.” [Gatilho RN12](../atualizacoes/grupo24/sql/06_triggers.sql#L45)
+
+4. **Por que armazenar `atraso` se ele pode ser calculado pelo horário da entrega e pelo prazo?**
+
+   **Resposta sugerida.** “Ele registra a condição no momento do envio, usando o prazo vigente naquele instante. Uma avaliação que altera somente nota e feedback preserva o horário e o atraso. Se o requisito fosse recalcular retroativamente após uma prorrogação, a regra teria de mudar.” [Gatilho RN07](../atualizacoes/grupo24/sql/06_triggers.sql#L13)
+
+5. **A consulta 4 sabe se Alberto está matriculado na turma? Como vocês a escreveriam para o sistema?**
+
+   **Resposta sugerida.** “A consulta do exercício seleciona atividades da DCC000 e exclui as que constam nas entregas de perfis chamados Alberto. Se ele não estiver matriculado e não tiver entregas nessa turma, todas as atividades podem aparecer como pendentes. Para o sistema, eu partiria do ID do aluno, exigiria matrícula ativa em `aluno_turma` e usaria `NOT EXISTS` para excluir entregas daquele aluno para cada atividade.” [Consulta 4](01_consultas_ao_vivo.sql#L3)
+
+6. **Na consulta 6, professor nulo significa que a dúvida está sem resposta?**
+
+   **Resposta sugerida.** “O `NULL` em `p.nome` indica que o `LEFT JOIN` não encontrou um perfil correspondente com papel de professor. A resposta está em `duv.resposta` e o estado de resolução está em `duv.resolvido`. Se o filtro `p.role = 'professor'` fosse para o `WHERE`, as dúvidas sem professor correspondente sairiam do resultado.” [Consulta 6](01_consultas_ao_vivo.sql#L17)
+
+7. **Por que os dois planos usam `Index Only Scan`, mas os buffers vão de 989 para 4?**
+
+   **Resposta sugerida.** “A restrição `UNIQUE` já cria um índice em `(id_atividade, id_aluno)`. Como a subconsulta busca por aluno, colocar `id_aluno` primeiro concentra as entradas procuradas no B-tree. O segundo campo fornece o ID da atividade. A queda de 989 para 4 foi no nó de acesso às entregas e contou acessos a blocos em cache. Nos planos registrados, `Heap Fetches: 0` indica que esse nó não precisou consultar a tabela para confirmar a visibilidade das linhas.” [Planos da consulta 4](../atualizacoes/grupo24/sql/experimentos.md#L126)
+
+8. **O que ainda pesa no plano otimizado? Por que não criar um índice em `perfil(role, nome)`?**
+
+   **Resposta sugerida.** “No plano registrado, o `Seq Scan` de `perfil` levou cerca de 1,380 ms, com 270 acessos a blocos em cache. O tempo do nó de `atividade` inclui a execução da subconsulta, então somar os dois contaria parte do trabalho duas vezes. O experimento isolou o efeito do índice de entregas. Para uma consulta de usuário autenticado, eu testaria primeiro o filtro pelo ID, que já é chave primária, e compararia os planos. Um índice por nome precisaria de uma medição própria.” [Plano otimizado](../atualizacoes/grupo24/sql/experimentos.md#L361)
+
+9. **Por que o PostgreSQL fez `Seq Scan` em `turma` mesmo com índice no código de acesso?**
+
+   **Resposta sugerida.** “Confirmamos o B-tree único em `codigo_acesso`. Na carga acadêmica havia quatro turmas, e o PostgreSQL escolheu examinar a tabela e aplicar o filtro. A busca local levou 0,033 ms. Esse resultado explica o plano local. A lentidão percebida na Vercel requer medir a requisição hospedada.”
+
+### Perguntas sobre o protótipo e a integração
+
+**Conferência de 07/12/2026 — Gabriel Lineker (`GabrielLineker`).** Consultas executadas em transação somente leitura no PostgreSQL 17.12 do contêiner acadêmico `nexusclass-grupo24`. Cadastro, bot e exclusão conferidos no código versionado do Supabase.
+
+- **O que vamos mostrar no protótipo?** “Com a Lia autenticada, vamos alternar entre as salas E6 e E7 para mostrar o filtro por turma. Depois vamos fazer o primeiro envio na atividade reservada. Os scripts SQL rodaram no PostgreSQL local em Docker. O protótipo na Vercel usa o Supabase hospedado.” Se pedirem outro perfil, o professor publica e avalia nas próprias turmas, e o `master` tem funções administrativas.
+- **Por que o acesso à turma parece lento?** “O código de acesso já tem um B-tree único. A tela de atividades filtra por `atividade.id_turma`. O índice que medimos no experimento começa por `entrega_atividade.id_aluno` e atende à consulta de entregas por aluno. Para explicar a demora na Vercel, precisamos medir a requisição no ambiente hospedado.” No Docker, a busca por código usou `Seq Scan` em quatro turmas mesmo com o índice e levou 0,033 ms. A consulta local por turma levou 0,030 ms sobre 25 atividades. São medições pontuais da base acadêmica.
+- **O que acontece com `NULL` ou dois Albertos?** “Com `NULL` na lista, o `NOT IN` pode resultar em `UNKNOWN`, que o `WHERE` descarta. Aqui, `entrega_atividade.id_atividade` é `NOT NULL`. Já dois Albertos misturariam as entregas dos dois. Para consultar um aluno específico, eu filtraria pelo ID dele.” Na simulação, uma entrega atribuída ao homônimo fez a atividade E2 desaparecer da lista de pendências, enquanto a E3 permaneceu.
+- **Como entram professores e administradores?** “O cadastro público cria um perfil de aluno. Os papéis privilegiados são provisionados administrativamente. A docência é registrada pelo vínculo professor–turma, e a RN12 confere se os dois pertencem à mesma escola ao gravar o vínculo.”
+- **Como a IA recebe dados da aplicação?** “O Gemini pode solicitar uma função predefinida, como consultar atividades pendentes. A aplicação consulta o Supabase com a sessão do usuário, sujeita às políticas RLS, monta um resumo em texto e envia esse contexto ao Gemini.” A visibilidade depende do perfil, dos vínculos e da consulta. Um aviso da própria turma é um exemplo de informação compartilhada.
+- **Como a exclusão trata o Storage?** “A Edge Function coleta os caminhos dos arquivos usando a RPC `listar_objetos_storage_perfil`. Depois apaga a conta e as chaves estrangeiras com `ON DELETE CASCADE` removem os registros vinculados. A função usa os caminhos coletados para apagar os arquivos do Storage em lotes e sinaliza se a limpeza for parcial.”
+
 - [Relatório consolidado](../atualizacoes/grupo24/relatorio_final.pdf), incluindo as seções de gatilhos, índices e protótipo, e [modelo v3](../atualizacoes/modelo_trabalho_v3.pdf).
 - A pasta acadêmica reúne esquema, carga, verificações, consultas, visões, gatilhos, índices, experimentos, DER, álgebra, Compose e protótipo. Os slides e a montagem do ZIP de submissão são conferências separadas do ensaio.
