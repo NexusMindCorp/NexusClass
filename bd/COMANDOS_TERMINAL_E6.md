@@ -1,5 +1,15 @@
 # Comandos da E6 no terminal
 
+**Atualização do link — Gabriel Lineker (`GabrielLineker`).**
+
+[Abrir o protótipo NexusClass na Vercel](https://nexus-class-two.vercel.app/)
+
+Para abrir o protótipo pelo PowerShell:
+
+```powershell
+Start-Process 'https://nexus-class-two.vercel.app/'
+```
+
 Abrir o **PowerShell na raiz do NexusClass**, com o contêiner `nexusclass-grupo24` em execução.
 
 ## Gatilho RN12
