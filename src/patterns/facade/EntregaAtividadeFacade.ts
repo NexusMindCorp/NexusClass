@@ -240,13 +240,6 @@ export class EntregaAtividadeFacade implements IEntregaAtividadeFacade {
     };
   }
 
-  /**
-   * Ordem obrigatória (ADR-009 §2.8):
-   * 1) consulta objeto anterior;
-   * 2) upload do novo arquivo;
-   * 3) UPSERT apontando para o novo `id_objeto_storage` (com compensação se falhar);
-   * 4) só então remove o objeto anterior do Storage (evita que o ON DELETE CASCADE apague a entrega).
-   */
   async submeter({
     atividadeId,
     alunoId,
